@@ -7,7 +7,8 @@ plugins {
 
 android {
     namespace = "com.github.libretube.baselineprofile"
-    compileSdk = 36
+    compileSdk = 37
+    compileSdkMinor = 2
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

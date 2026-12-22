@@ -28,7 +28,8 @@ if (keystoreFileExists) {
 }
 
 android {
-    compileSdk = 36
+    compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "com.github.libretubex"

@@ -72,10 +72,12 @@ object PlayingQueue {
         }
     }
 
-    fun addAsNext(streamItem: StreamItem) = synchronized(queue) {
-        if (currentStream == streamItem) return
-        if (queue.contains(streamItem)) queue.remove(streamItem)
-        queue.add(currentIndex() + 1, streamItem)
+    fun addAsNext(streamItem: StreamItem) {
+        synchronized(queue) {
+            if (currentStream == streamItem) return
+            if (queue.contains(streamItem)) queue.remove(streamItem)
+            queue.add(currentIndex() + 1, streamItem)
+        }
     }
 
     // return the next item, or if repeating enabled and no video left, the first one of the queue
@@ -152,25 +154,27 @@ object PlayingQueue {
      */
     private fun addToQueueAsync(
         streams: List<StreamItem>, currentStreamItem: StreamItem? = null, isMainList: Boolean = true
-    ) = synchronized(queue) {
-        if (!isMainList) {
+    ) {
+        synchronized(queue) {
+            if (!isMainList) {
+                add(*streams.toTypedArray())
+                return
+            }
+            val currentStream = currentStreamItem ?: this.currentStream
+            // if the stream already got added to the queue earlier, although it's not yet
+            // been found in the playlist, remove it and re-add it later
+            var reAddStream = true
+            if (currentStream != null && streams.any { it.url?.toID() == currentStream.url?.toID() }) {
+                queue.removeAll { it.url?.toID() == currentStream.url?.toID() }
+                reAddStream = false
+            }
+            // add all new stream items to the queue
             add(*streams.toTypedArray())
-            return
-        }
-        val currentStream = currentStreamItem ?: this.currentStream
-        // if the stream already got added to the queue earlier, although it's not yet
-        // been found in the playlist, remove it and re-add it later
-        var reAddStream = true
-        if (currentStream != null && streams.any { it.url?.toID() == currentStream.url?.toID() }) {
-            queue.removeAll { it.url?.toID() == currentStream.url?.toID() }
-            reAddStream = false
-        }
-        // add all new stream items to the queue
-        add(*streams.toTypedArray())
 
-        if (currentStream != null && reAddStream) {
-            // re-add the stream to the end of the queue
-            updateCurrent(currentStream)
+            if (currentStream != null && reAddStream) {
+                // re-add the stream to the end of the queue
+                updateCurrent(currentStream)
+            }
         }
     }
 
