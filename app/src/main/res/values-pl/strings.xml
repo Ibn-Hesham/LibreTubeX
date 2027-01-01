@@ -451,8 +451,6 @@
     <string name="enqueueing_playlist_download">Przygotowywanie nagrań do pobrania z playlisty %1$s</string>
     <string name="change">Zmień</string>
     <string name="grid_landscape">Kolumny siatki (poziomo)</string>
-    <string name="rich_caption_rendering">Bogate renderowanie napisów</string>
-    <string name="rich_caption_rendering_summary">Wyświetlaj napisy dla wspanialszego i dostosowanego do swoich potrzeb doświadczenia</string>
     <string name="copy_tooltip">Kopiuj</string>
     <string name="also_clear_watch_positions">Automatycznie wyczyść pozycje oglądania</string>
     <string name="uptime">%.2f%% czas pracy</string>
@@ -537,7 +535,7 @@
     <string name="sort_size">Rozmiar</string>
     <string name="courses">Kursy</string>
     <string name="ungrouped_channels">Niepogrupowane</string>
-    <string name="welcome">Witamy w LibreTube! Aby rozpocząć, wybierz tryb synchronizacji poniżej aby móc synchronizować dane użytkownika między urządzeniami.</string>
+    <string name="welcome">Witamy w LibreTubeX! Aby rozpocząć, wybierz tryb synchronizacji poniżej aby móc synchronizować dane użytkownika między urządzeniami.</string>
     <string name="choose_instance">Najpierw wybiesz i stancję!</string>
     <string name="load_data_from">Załaduj dane z YouTube</string>
     <string name="load_data_from_local">Bezpośrednio z YouTube</string>
